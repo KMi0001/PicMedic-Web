@@ -166,24 +166,11 @@ nav.top .row{
 
 <link rel="alternate" hreflang="ko" href="https://picmedic.try-cat.com/photo-print-resolution.html" /><link rel="alternate" hreflang="en" href="https://picmedic.try-cat.com/photo-print-resolution-en.html" /><style>.article{padding:32px 24px 80px;line-height:1.85}.article h1{font-size:clamp(26px,4vw,36px);line-height:1.4}.article h2{font-size:22px;margin-top:36px}.article p,.article li{overflow-wrap:anywhere}.article li{margin:12px 0}.article .cta{color:var(--text);border:1px solid var(--hairline);padding:12px 18px;border-radius:8px}@media(max-width:650px){.navlinks{gap:10px;flex-wrap:wrap;justify-content:flex-end}.navlinks a{font-size:11px}.logo{font-size:16px;flex-shrink:0}nav.top .row{gap:12px;padding:14px 0}body{padding-top:112px}}</style><link rel="stylesheet" href="responsive.css?v=20261027-header" />
 <link rel="stylesheet" href="search-content.css" />
-</head><body><nav class="top">
-  <div class="shell row">
-    <a class="logo" href="index.html"><img src="favicon.png" alt="" class="logo__icon" /><span>PicMedic</span></a>
-    <div class="navlinks">
-      <a href="index.html">Home</a>
-      <a href="faq.html">FAQ</a>
-      <a href="diagnose.html">Photo diagnosis</a>
-      <a href="live-photo.html">Live Photos</a>
-      <a href="convert.html">Convert</a>
-      <a class="navlink" href="desktop.html" data-en="Desktop app">Desktop app</a>
-      <span class="theme-toggle-group">
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="true">
-          <span class="track"><span class="knob"></span></span>
-        </button>
-        <span class="mode-label" aria-hidden="true">Mode</span>
-      </span>
-    </div>
-  </div>
+<link rel="stylesheet" href="site-chrome.css?v=3">
+<script src="site-theme.js?v=3"></script>
+</head><body><nav class="picmedic-header" aria-label="Main navigation" style="--content-width:720px">
+ <div class="picmedic-header__inner"><a class="picmedic-brand" href="index.html"><img src="favicon.png" alt="" width="24" height="24">PicMedic</a>
+ <div class="picmedic-navlinks"><a href="index.html">Home</a><a href="faq.html">FAQ</a><a href="diagnose.html" class="picmedic-tool-link">Diagnose Photos</a><a href="live-photo.html" class="picmedic-tool-link">Live Photo Check</a><a href="convert.html" class="picmedic-tool-link">Convert Photos</a><a href="desktop.html">Desktop app</a></div><div class="settings" id="settings" data-language-page="photo-print-resolution.html"><button id="toggle" aria-expanded="false" aria-controls="panel" aria-label="설정" data-en-label="Settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m10 3-.6 2.5-1.3.7-2.5-.7-2 3.5 1.8 1.8v1.5L3.6 14l2 3.5 2.5-.7 1.3.7.6 2.5h4l.6-2.5 1.3-.7 2.5.7 2-3.5-1.8-1.7v-1.5L20.4 9l-2-3.5-2.5.7-1.3-.7L14 3z"/><circle cx="12" cy="11.5" r="3"/></svg></button><div id="panel" class="panel" hidden><fieldset class="setting-group"><legend>MODE</legend><div class="setting-options"><button id="mode-toggle" type="button" aria-pressed="true" aria-label="다크 모드" data-en-label="Dark mode"><span class="sun-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></span><span class="moon-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.6A8.8 8.8 0 0 1 8.4 4 8.8 8.8 0 1 0 20 15.6Z"/></svg></span></button></div></fieldset><fieldset class="setting-group"><legend aria-label="언어" data-en-label="Language"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></legend><div class="setting-options"><button id="language-toggle" type="button" lang="ko" aria-label="영어로 전환">KOR</button></div></fieldset></div></div></div>
 </nav>
 
 <main class="shell article"><h1>Photo print size calculator — 4×6, A4 and 300 DPI</h1><p><a href="photo-print-resolution.html" lang="ko">한국어</a></p><p class="intro">Calculate the pixels needed for your print, then check your photo’s effective resolution and fill-to-fit cropping.</p><section id="calculator"><h2>Print size and pixel calculator</h2><p>Choose a print size and target density. No photo file is needed.</p><form id="print-calculator" class="print-calculator"><div class="print-grid">
@@ -193,41 +180,17 @@ nav.top .row{
  <label for="print-height">Print height (cm, 0.1–1000)<input id="print-height" type="number" min="0.1" max="1000" step="any" value="15.24" required /></label></div>
  <output id="print-result" class="print-result" aria-live="polite" aria-atomic="true" for="print-size print-ppi print-width print-height photo-width photo-height"></output>
  <fieldset><legend>Check your photo (optional)</legend><div class="print-grid"><label for="photo-width">Photo width (px, 1–100000)<input id="photo-width" type="number" min="1" max="100000" step="1" /></label><label for="photo-height">Photo height (px, 1–100000)<input id="photo-height" type="number" min="1" max="100000" step="1" /></label></div></fieldset>
- <p>Find your pixel dimensions in file properties or photo diagnosis. Orientation is chosen automatically to reduce cropping.</p></form><noscript><p>Enable JavaScript for the calculator, or use the table and formula below.</p></noscript></section><section><h2>Pixels by print size at 300 PPI</h2><table><thead><tr><th scope="col">Size</th><th scope="col">cm</th><th scope="col">Pixels</th></tr></thead><tbody><tr><td>3 × 5 in</td><td>7.62 × 12.7</td><td>900 × 1500</td></tr><tr><td>4 × 6 in</td><td>10.16 × 15.24</td><td>1200 × 1800</td></tr><tr><td>5 × 7 in</td><td>12.7 × 17.78</td><td>1500 × 2100</td></tr><tr><td>8 × 10 in</td><td>20.32 × 25.4</td><td>2400 × 3000</td></tr><tr><td>A4</td><td>21 × 29.7</td><td>2481 × 3508</td></tr></tbody></table><p>Formula: centimetres ÷ 2.54 × target PPI. Fractional pixel requirements are rounded up. Check the actual paper dimensions with your print shop.</p></section><section><h2>Why does a photo look blurry when printed?</h2><p>Too few pixels for the print size, missed focus, camera shake and compression can all affect a print. Screenshots and messenger copies may contain fewer pixels than the original. Meeting a PPI target does not guarantee sharpness.</p></section><section><h2>DPI and PPI: what changes the result?</h2><p>PPI measures image pixels per printed inch; DPI describes printer dots. Searches often call this “300 DPI”, but this calculator uses pixel density (PPI). Changing a DPI metadata value alone does not add detail. 300 PPI is a reference target, not a universal pass/fail rule.</p></section><section><h2>Why is part of my photo cropped?</h2><p>A 4:3 photo and a 4×6 print have different aspect ratios. Filling the paper trims about 11.1% of a 4:3 photo’s area. Fitting the whole photo leaves borders instead. The calculator assumes an axis-aligned rectangular crop and automatically chooses the better orientation. Your print shop preview determines what is cut off.</p></section><p><a class="cta" href="diagnose.html">Check my photo dimensions and quality →</a></p><section><h2>Related guides</h2><ul><li><a href="heic-to-jpg-en.html">Open iPhone HEIC photos on Windows</a></li><li><a href="photo-damage-check-en.html">Check a photo that will not open</a></li><li><a href="png-webp-to-jpg-en.html">Convert PNG and WebP to JPG</a></li></ul></section></main><footer class="site-footer">
-  <div class="shell footmeta">
-    <span>PicMedic</span>
-    <span class="footlinks" data-en='<a href="privacy-policy.html"><strong>Privacy Policy</strong></a> &middot; <a href="mailto:jenn@try-cat.com">Contact</a>'><a href="privacy-policy.html"><strong>개인정보 처리방침</strong></a> · <a href="mailto:jenn@try-cat.com">문의하기</a></span>
-    <span>© 2026 PicMedic</span>
-    
-  </div>
-  <!-- 사업자정보/문의 이메일 값은 site-content.js에서 채운다(admin.html에서 편집). -->
-  <div class="shell bizinfo" data-en="Company: TRYCAT Inc. &middot; Business Registration No.: 425-81-01546">상호 주식회사 트라이캣 · 사업자등록번호 425-81-01546</div>
-</footer>
+ <p>Find your pixel dimensions in file properties or photo diagnosis. Orientation is chosen automatically to reduce cropping.</p></form><noscript><p>Enable JavaScript for the calculator, or use the table and formula below.</p></noscript></section><section><h2>Pixels by print size at 300 PPI</h2><table><thead><tr><th scope="col">Size</th><th scope="col">cm</th><th scope="col">Pixels</th></tr></thead><tbody><tr><td>3 × 5 in</td><td>7.62 × 12.7</td><td>900 × 1500</td></tr><tr><td>4 × 6 in</td><td>10.16 × 15.24</td><td>1200 × 1800</td></tr><tr><td>5 × 7 in</td><td>12.7 × 17.78</td><td>1500 × 2100</td></tr><tr><td>8 × 10 in</td><td>20.32 × 25.4</td><td>2400 × 3000</td></tr><tr><td>A4</td><td>21 × 29.7</td><td>2481 × 3508</td></tr></tbody></table><p>Formula: centimetres ÷ 2.54 × target PPI. Fractional pixel requirements are rounded up. Check the actual paper dimensions with your print shop.</p></section><section><h2>Why does a photo look blurry when printed?</h2><p>Too few pixels for the print size, missed focus, camera shake and compression can all affect a print. Screenshots and messenger copies may contain fewer pixels than the original. Meeting a PPI target does not guarantee sharpness.</p></section><section><h2>DPI and PPI: what changes the result?</h2><p>PPI measures image pixels per printed inch; DPI describes printer dots. Searches often call this “300 DPI”, but this calculator uses pixel density (PPI). Changing a DPI metadata value alone does not add detail. 300 PPI is a reference target, not a universal pass/fail rule.</p></section><section><h2>Why is part of my photo cropped?</h2><p>A 4:3 photo and a 4×6 print have different aspect ratios. Filling the paper trims about 11.1% of a 4:3 photo’s area. Fitting the whole photo leaves borders instead. The calculator assumes an axis-aligned rectangular crop and automatically chooses the better orientation. Your print shop preview determines what is cut off.</p></section><p><a class="cta" href="diagnose.html">Check my photo dimensions and quality →</a></p><section><h2>Related guides</h2><ul><li><a href="heic-to-jpg-en.html">Open iPhone HEIC photos on Windows</a></li><li><a href="photo-damage-check-en.html">Check a photo that will not open</a></li><li><a href="png-webp-to-jpg-en.html">Convert PNG and WebP to JPG</a></li></ul></section></main><footer class="picmedic-footer"><div class="picmedic-footer__inner">
+ <div class="picmedic-footer__links"><a href="index.html">PicMedic</a><a href="photo-guides.html">Photo guides</a><span class="footlinks"><a href="privacy-policy.html">Privacy Policy</a> · <a href="mailto:jenn@try-cat.com">Contact</a></span><span>© 2026 PicMedic</span></div>
+ <div class="bizinfo">Company: TRYCAT Inc. · Business Registration No.: 425-81-01546</div>
+</div></footer>
 
 <script>try { localStorage.setItem("picmedic-lang", "en"); } catch (_) {}</script>
-<script src="site-content.js"></script><script>document.querySelector(".footlinks").innerHTML=PICMEDIC_RENDER_FOOTLINKS("en");document.querySelector(".bizinfo").innerHTML=PICMEDIC_RENDER_BIZINFO("en");</script>
-<script>
-(function(){
-  var toggle = document.getElementById('theme-toggle');
-  function isDark(){
-    var explicit = document.documentElement.getAttribute('data-theme');
-    if (explicit) return explicit === 'dark';
-    return true; // 다크가 기본값(2026-09-11) — 시스템 설정과 무관하게 고정
-  }
-  function sync(){
-    toggle.setAttribute('aria-pressed', isDark() ? 'true' : 'false');
-  }
-  toggle.addEventListener('click', function(){
-    var next = isDark() ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try{ localStorage.setItem('picmedic-theme', next); }catch(e){}
-    sync();
-  });
-  sync();
-})();
-</script>
+<script src="site-content.js?v=3"></script>
+
 
 
 <script src="print-calculator.js"></script>
+<script src="view-settings.js?v=3"></script>
 </body>
 </html>

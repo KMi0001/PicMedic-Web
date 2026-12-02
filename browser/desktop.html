@@ -20,26 +20,15 @@
   <script>
     try { var theme = localStorage.getItem('picmedic-theme'); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme; } catch (_) {}
   </script>
+<link rel="stylesheet" href="site-chrome.css?v=3">
+<script src="site-theme.js?v=3"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-en="Skip to content">본문 바로가기</a>
-  <nav class="top" aria-label="주 메뉴">
-    <div class="shell row">
-      <a class="logo" href="index.html"><img src="favicon.png" alt="" class="logo__icon" /><span>PicMedic</span></a>
-      <div class="navlinks">
-        <a href="index.html" data-en="Home">홈</a>
-        <a href="faq.html">FAQ</a>
-        <a href="diagnose.html" data-en="Diagnose Photos">사진 진단하기</a>
-        <a href="live-photo.html" data-en="Live Photo Check">라이브포토 진단</a>
-        <a href="convert.html" data-en="Convert Photos">확장자 변환</a>
-        <a class="navlink" href="desktop.html" data-en="Desktop app" aria-current="page">데스크톱 앱</a>
-        <span class="theme-toggle-group">
-          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크 모드 전환" aria-pressed="true"><span class="track"><span class="knob"></span></span></button>
-          <span class="mode-label" data-en="Mode" aria-hidden="true">모드</span>
-        </span>
-      </div>
-    </div>
-  </nav>
+  <nav class="picmedic-header" aria-label="주 메뉴" style="--content-width:1040px">
+ <div class="picmedic-header__inner"><a class="picmedic-brand" href="index.html"><img src="favicon.png" alt="" width="24" height="24">PicMedic</a>
+ <div class="picmedic-navlinks"><a href="index.html" data-en="Home">홈</a><a href="faq.html" data-en="FAQ">FAQ</a><a href="diagnose.html" class="picmedic-tool-link" data-en="Diagnose Photos">사진 진단하기</a><a href="live-photo.html" class="picmedic-tool-link" data-en="Live Photo Check">라이브포토 진단</a><a href="convert.html" class="picmedic-tool-link" data-en="Convert Photos">확장자 변환</a><a href="desktop.html" aria-current="page" data-en="Desktop app">데스크톱 앱</a></div><div class="settings" id="settings"><button id="toggle" aria-expanded="false" aria-controls="panel" aria-label="설정" data-en-label="Settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m10 3-.6 2.5-1.3.7-2.5-.7-2 3.5 1.8 1.8v1.5L3.6 14l2 3.5 2.5-.7 1.3.7.6 2.5h4l.6-2.5 1.3-.7 2.5.7 2-3.5-1.8-1.7v-1.5L20.4 9l-2-3.5-2.5.7-1.3-.7L14 3z"/><circle cx="12" cy="11.5" r="3"/></svg></button><div id="panel" class="panel" hidden><fieldset class="setting-group"><legend>MODE</legend><div class="setting-options"><button id="mode-toggle" type="button" aria-pressed="true" aria-label="다크 모드" data-en-label="Dark mode"><span class="sun-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></span><span class="moon-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.6A8.8 8.8 0 0 1 8.4 4 8.8 8.8 0 1 0 20 15.6Z"/></svg></span></button></div></fieldset><fieldset class="setting-group"><legend aria-label="언어" data-en-label="Language"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></legend><div class="setting-options"><button id="language-toggle" type="button" lang="ko" aria-label="영어로 전환">KOR</button></div></fieldset></div></div></div>
+</nav>
   <main id="main">
     <header class="pc-hero wide">
       <p class="eyebrow mono"><img src="favicon.png" alt="" /> PICMEDIC DESKTOP</p>
@@ -151,9 +140,13 @@
       <article class="faq-item"><h3 data-en="Where can I download it?">어디에서 다운로드할 수 있나요?</h3><p data-en="PicMedic Desktop is available on Microsoft Store. Use the download button on this page to visit the Store, review the price and system requirements, and purchase and install the app.">Microsoft Store에서 다운로드할 수 있어요. 이 페이지의 다운로드 버튼을 누르면 스토어의 구매·설치 화면으로 이동해요. 판매 가격과 시스템 요구 사항을 확인한 뒤 설치해주세요.</p></article>
     </section>
   </main>
-  <footer class="site-footer"><div class="shell footmeta"><span>PicMedic</span><span class="footlinks"><a href="privacy-policy.html">개인정보 처리방침</a> · <a href="mailto:jenn@try-cat.com">문의하기</a></span><span>© 2026 PicMedic</span><button id="lang-toggle" class="lang-toggle" type="button" aria-label="View in English">English</button></div><div class="shell bizinfo">상호 주식회사 트라이캣 · 사업자등록번호 425-81-01546</div></footer>
-  <script src="site-content.js"></script>
+  <footer class="picmedic-footer"><div class="picmedic-footer__inner">
+ <div class="picmedic-footer__links"><a href="index.html">PicMedic</a><a href="photo-guides.html" data-en="Photo guides">사진 가이드</a><span class="footlinks"><a href="privacy-policy.html">개인정보 처리방침</a> · <a href="mailto:jenn@try-cat.com">문의하기</a></span><span>© 2026 PicMedic</span></div>
+ <div class="bizinfo">상호 주식회사 트라이캣 · 사업자등록번호 425-81-01546</div>
+</div></footer>
+  <script src="site-content.js?v=3"></script>
   <script src="i18n.js"></script>
-  <script src="desktop.js"></script>
+  <script src="desktop.js?v=3"></script>
+<script src="view-settings.js?v=3"></script>
 </body>
 </html>

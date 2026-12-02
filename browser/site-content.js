@@ -116,13 +116,13 @@
   var bizinfoEl = document.querySelector(".bizinfo");
   if (bizinfoEl) {
     bizinfoEl.setAttribute("data-en", renderBizinfo("en"));
-    bizinfoEl.innerHTML = renderBizinfo("ko");
+    bizinfoEl.innerHTML = renderBizinfo(document.documentElement.lang);
   }
 
   var footlinksEl = document.querySelector(".footlinks");
   if (footlinksEl) {
     footlinksEl.setAttribute("data-en", renderFootlinks("en"));
-    footlinksEl.innerHTML = renderFootlinks("ko");
+    footlinksEl.innerHTML = renderFootlinks(document.documentElement.lang);
   }
 
   var faqListEl = document.getElementById("faq-list");

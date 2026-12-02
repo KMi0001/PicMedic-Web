@@ -4,16 +4,17 @@
  const panel = settings.querySelector('#panel');
  const mode = settings.querySelector('#mode-toggle');
  const language = settings.querySelector('#language-toggle');
- const desktop = matchMedia('(min-width: 1360px)');
+ const desktop = matchMedia('(min-width: 1160px)');
  function setOpen(open) {
   panel.hidden = !open;
   trigger.setAttribute('aria-expanded', String(open));
  }
  function sync() {
-  const english = window.PicMedicI18n.getLanguage() === 'en';
+  const english = document.documentElement.lang === 'en';
   mode.setAttribute('aria-pressed', String(document.documentElement.dataset.theme !== 'light'));
   mode.setAttribute('aria-label', english ? 'Dark mode' : '다크 모드');
   trigger.setAttribute('aria-label', english ? 'Settings' : '설정');
+  settings.closest('nav').setAttribute('aria-label', english ? 'Main navigation' : '주 메뉴');
   panel.querySelector('[data-en-label="Language"]').setAttribute('aria-label', english ? 'Language' : '언어');
   language.textContent = english ? 'ENG' : 'KOR';
   language.lang = english ? 'en' : 'ko';
@@ -27,7 +28,13 @@
   sync();
  });
  language.addEventListener('click', () => {
-  window.PicMedicI18n.applyLanguage(window.PicMedicI18n.getLanguage() === 'en' ? 'ko' : 'en');
+  const next = document.documentElement.lang === 'en' ? 'ko' : 'en';
+  if (settings.dataset.languagePage) {
+   try { localStorage.setItem('picmedic-lang', next); } catch (_) {}
+   window.location.assign(settings.dataset.languagePage);
+   return;
+  }
+  window.PicMedicI18n.applyLanguage(next);
   sync();
  });
  document.addEventListener('click', event => {

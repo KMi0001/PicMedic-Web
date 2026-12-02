@@ -128,27 +128,14 @@
 .convert-desktop a { color: inherit; font-weight: 600; text-underline-offset: .2em; }
 </style>
 <link rel="stylesheet" href="responsive.css?v=20261027-header" />
+<link rel="stylesheet" href="site-chrome.css?v=3">
+<script src="site-theme.js?v=3"></script>
 </head>
 <body>
-  <nav class="site-nav">
-    <div class="row">
-      <a class="logo" href="index.html"><img src="favicon.png" alt="" class="logo__icon" />PicMedic</a>
-      <div class="navlinks">
-        <a class="navlink" href="index.html">홈</a>
-        <a class="navlink" href="faq.html">FAQ</a>
-        <a class="navlink" href="diagnose.html">사진 진단하기</a>
-        <a class="navlink" href="live-photo.html">라이브포토 진단</a>
-        <a class="navlink" href="convert.html" aria-current="page">확장자 변환</a>
-        <a class="navlink" href="desktop.html" data-en="Desktop app">데스크톱 앱</a>
-        <span class="theme-toggle-group">
-          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크 모드 전환" aria-pressed="true">
-            <span class="track"><span class="knob"></span></span>
-          </button>
-          <span class="mode-label" data-en="Mode" aria-hidden="true">모드</span>
-        </span>
-      </div>
-    </div>
-  </nav>
+  <nav class="picmedic-header" aria-label="주 메뉴" style="--content-width:720px">
+ <div class="picmedic-header__inner"><a class="picmedic-brand" href="index.html"><img src="favicon.png" alt="" width="24" height="24">PicMedic</a>
+ <div class="picmedic-navlinks"><a href="index.html" data-en="Home">홈</a><a href="faq.html" data-en="FAQ">FAQ</a><a href="diagnose.html" class="picmedic-tool-link" data-en="Diagnose Photos">사진 진단하기</a><a href="live-photo.html" class="picmedic-tool-link" data-en="Live Photo Check">라이브포토 진단</a><a href="convert.html" class="picmedic-tool-link" aria-current="page" data-en="Convert Photos">확장자 변환</a><a href="desktop.html" data-en="Desktop app">데스크톱 앱</a></div><div class="settings" id="settings"><button id="toggle" aria-expanded="false" aria-controls="panel" aria-label="설정" data-en-label="Settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m10 3-.6 2.5-1.3.7-2.5-.7-2 3.5 1.8 1.8v1.5L3.6 14l2 3.5 2.5-.7 1.3.7.6 2.5h4l.6-2.5 1.3-.7 2.5.7 2-3.5-1.8-1.7v-1.5L20.4 9l-2-3.5-2.5.7-1.3-.7L14 3z"/><circle cx="12" cy="11.5" r="3"/></svg></button><div id="panel" class="panel" hidden><fieldset class="setting-group"><legend>MODE</legend><div class="setting-options"><button id="mode-toggle" type="button" aria-pressed="true" aria-label="다크 모드" data-en-label="Dark mode"><span class="sun-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></span><span class="moon-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.6A8.8 8.8 0 0 1 8.4 4 8.8 8.8 0 1 0 20 15.6Z"/></svg></span></button></div></fieldset><fieldset class="setting-group"><legend aria-label="언어" data-en-label="Language"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></legend><div class="setting-options"><button id="language-toggle" type="button" lang="ko" aria-label="영어로 전환">KOR</button></div></fieldset></div></div></div>
+</nav>
 
   <main class="app">
     <header class="app__header">
@@ -220,7 +207,7 @@
       </div>
     </aside>
 
-    <section class="search-guides" aria-label="사진 해결 가이드"><h2>사진 문제 해결 가이드</h2><ul><li><a href="photo-damage-check.html" data-en="Photo will not open? Check possible damage">사진 안 열림·손상 확인 방법</a></li><li><a href="png-webp-to-jpg.html">PNG JPG 변환 · WebP JPG 변환</a></li><li><a href="heic-to-jpg.html">HEIC를 JPG로 변환하는 방법</a></li><li><a href="live-photo-to-mp4.html">라이브 포토를 PC에서 MP4 동영상으로 저장하기</a></li><li><a href="photo-print-resolution.html" data-en="Print size and pixel calculator — 4×6 and A4">사진 인화 크기·픽셀 계산기 — 4×6·A4</a></li></ul><p><a class="photo-guides-link" href="photo-guides.html" data-en="Photo guides">사진 가이드</a></p></section><footer class="app__footer" data-page-note="convert">
+    <section class="search-guides" aria-labelledby="related-guides"><h2 id="related-guides" data-en="Photo troubleshooting guides">사진 문제 해결 가이드</h2><ul><li><a href="png-webp-to-jpg.html">PNG JPG 변환 · WebP JPG 변환</a></li><li><a href="heic-to-jpg.html">HEIC를 JPG로 변환하는 방법</a></li></ul></section><footer class="app__footer" data-page-note="convert">
       <p data-en=""></p>
     </footer>
 
@@ -233,44 +220,20 @@
     </p>
   </main>
 
-  <a href="guide.html" class="guide-fab" data-en="How to use">사용방법</a>
+  
 
-  <footer class="site-footer">
-    <div class="row">
-      <span>PicMedic</span>
-      <span class="footlinks" data-en='<a href="privacy-policy.html"><strong>Privacy Policy</strong></a> &middot; <a href="mailto:TODO@example.com">Contact</a>'><a href="privacy-policy.html"><strong>개인정보 처리방침</strong></a> · <a href="mailto:TODO@example.com">문의하기</a></span>
-      <span>© 2026 PicMedic</span>
-      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="View in English">English</button>
-    </div>
-    <!-- 사업자정보/문의 이메일 값은 site-content.js에서 채운다(admin.html에서 편집). -->
-    <div class="bizinfo" data-en="Name: [Business name] &middot; CEO: [CEO name] &middot; Registration No.: [000-00-00000] &middot; Address: [Business address] &middot; Mail-order sales No.: [if applicable] &middot; Contact: [email or phone]">상호 [상호명] · 대표자 [대표자명] · 사업자등록번호 [000-00-00000] · 주소 [사업장 주소] · 통신판매업신고번호 [해당 시 기재] · 문의 [이메일 또는 전화번호]</div>
-  </footer>
+  <footer class="picmedic-footer"><div class="picmedic-footer__inner">
+ <div class="picmedic-footer__links"><a href="index.html">PicMedic</a><a href="photo-guides.html" data-en="Photo guides">사진 가이드</a><span class="footlinks"><a href="privacy-policy.html">개인정보 처리방침</a> · <a href="mailto:jenn@try-cat.com">문의하기</a></span><span>© 2026 PicMedic</span></div>
+ <div class="bizinfo">상호 주식회사 트라이캣 · 사업자등록번호 425-81-01546</div>
+</div></footer>
 
-  <script src="site-content.js"></script>
+  <script src="site-content.js?v=3"></script>
   <script src="diagnose.js"></script>
   <script src="convert-app.js"></script>
   <script src="batch-zip.js"></script>
   <script src="batch-convert.js"></script>
-  <script>
-  (function(){
-    var toggle = document.getElementById('theme-toggle');
-    function isDark(){
-      var explicit = document.documentElement.getAttribute('data-theme');
-      if (explicit) return explicit === 'dark';
-      return true; // 다크가 기본값(2026-09-11) — 시스템 설정과 무관하게 고정
-    }
-    function sync(){
-      toggle.setAttribute('aria-pressed', isDark() ? 'true' : 'false');
-    }
-    toggle.addEventListener('click', function(){
-      var next = isDark() ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try{ localStorage.setItem('picmedic-theme', next); }catch(e){}
-      sync();
-    });
-    sync();
-  })();
-  </script>
+  
   <script src="i18n.js"></script>
+<script src="view-settings.js?v=3"></script>
 </body>
 </html>

@@ -1,7 +1,6 @@
 /* Public desktop page: localize app screenshots and the official Microsoft Store link. */
 (function () {
   const root = document.documentElement;
-  const toggle = document.getElementById('theme-toggle');
   const screens = {
     scan: { file: '02_scan_results.png', dark: '06_dark_mode.png', ko: '검사 결과와 미리보기를 함께 보면서 필요한 작업을 선택하세요.', en: 'Review inspection results and photo previews before choosing what to do next.', altKo: '픽메딕 사진 검사 결과와 사진 미리보기 화면', altEn: 'PicMedic inspection results and photo preview' },
     duplicates: { file: '03_duplicates.png', ko: '중복 사진을 그룹별로 비교하고 남길 사진을 골라보세요.', en: 'Compare duplicate photos in groups and choose which ones to keep.', altKo: '픽메딕 중복 사진 그룹 비교 화면', altEn: 'PicMedic duplicate photo group comparison' },
@@ -12,7 +11,6 @@
   function sync() {
     const en = root.lang === 'en';
     const dark = root.dataset.theme !== 'light';
-    toggle.setAttribute('aria-pressed', String(dark));
     document.querySelectorAll('[data-store-link]').forEach(link => {
       const url = new URL(link.href);
       url.searchParams.set('hl', en ? 'en-US' : 'ko-KR');
@@ -31,14 +29,8 @@
       if (!el.dataset.labelKo) el.dataset.labelKo = el.getAttribute('aria-label');
       el.setAttribute('aria-label', en ? el.dataset.labelEn : el.dataset.labelKo);
     });
-    document.querySelector('nav.top').setAttribute('aria-label', en ? 'Main navigation' : '주 메뉴');
     document.querySelectorAll('meta[data-content-en]').forEach(el => el.content = en ? el.dataset.contentEn : el.dataset.contentKo);
   }
-  toggle.addEventListener('click', function () {
-    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-    try { localStorage.setItem('picmedic-theme', root.dataset.theme); } catch (_) {}
-    sync();
-  });
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['lang', 'data-theme'] });
   sync();
 })();
