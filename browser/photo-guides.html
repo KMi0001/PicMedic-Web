@@ -8,29 +8,30 @@
 <link rel="canonical" href="https://picmedic.try-cat.com/photo-guides.html">
 <link rel="icon" href="favicon.png">
 <script src="analytics.js" async></script>
+<link rel="stylesheet" href="view-settings.css?v=2">
 <style>
-:root{color-scheme:dark;--bg:#1e1a15;--text:#ede6d6;--accent:#e3bd52;--line:#514635}
-:root[data-theme=light]{color-scheme:light;--bg:#f7f1e4;--text:#2a2420;--accent:#6d510a;--line:#c9bda8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}
-header{border-bottom:1px solid var(--line)}nav,main{max-width:800px;margin:auto;padding:20px 24px}nav{display:flex;align-items:center;justify-content:space-between;gap:12px}main{padding-top:42px}h1{font-size:clamp(30px,6vw,46px);margin:0}
-ul{list-style:none;padding:0}li a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}a{color:var(--accent)}
-button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+:root{color-scheme:dark;--bg:#1e1a15;--surface:#282119;--text:#f3ead8;--muted:#bcad93;--line:#514534;--accent:#e6c35e}:root[data-theme=light]{color-scheme:light;--bg:#f8f2e6;--surface:#fff9ee;--text:#302618;--muted:#665846;--line:#d7c6aa;--accent:#795806}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}header{border-bottom:1px solid var(--line)}nav,main{max-width:960px;margin:auto;padding:20px 24px}nav{display:flex;justify-content:space-between;align-items:center}nav>a{color:var(--accent);font-size:20px;font-weight:700;text-decoration:none}nav .settings{position:relative}@media(min-width:1360px){nav .settings{position:fixed}}main{padding-top:65px;padding-bottom:55px}h1{font-size:clamp(34px,6vw,58px);margin:0;line-height:1.15}p{color:var(--muted);margin:12px 0 24px}.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:17px}.filters button{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);padding:7px 10px;border-radius:8px;cursor:pointer;min-height:39px}.filters button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}a:focus-visible,.filters button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}.board{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}.guide-row{display:grid;grid-template-columns:125px minmax(0,1fr) 28px;gap:12px;align-items:center;padding:16px 19px;color:inherit;text-decoration:none}.guide-row:hover{color:var(--accent)}.board ul{list-style:none;margin:0;padding:0}.board li{border-top:1px solid var(--line)}.board .head{color:var(--muted);font-size:13px;background:var(--bg)}.category,.arrow{color:var(--accent);font-size:13px}
+@media(max-width:540px){nav,main{padding-inline:16px}main{padding-top:56px}body:has(#panel:not([hidden])) main{padding-top:138px}.guide-row{grid-template-columns:minmax(0,1fr) 20px;gap:3px 9px;padding:13px 12px}.board .head{display:none}.category{grid-row:1}.guide-row strong{grid-column:1}.arrow{grid-column:2;grid-row:1/span 2;text-align:right}}
 </style>
 <script>try{const theme=localStorage.getItem('picmedic-theme');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme}catch(_){}</script>
 </head>
 <body>
-<header><nav><a href="index.html">PicMedic</a><button id="lang-toggle" type="button" aria-label="View in English">English</button></nav></header>
+<header><nav><a href="index.html">PicMedic</a><div class="settings" id="settings"><button id="toggle" aria-expanded="false" aria-controls="panel" aria-label="설정" data-en-label="Settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m10 3-.6 2.5-1.3.7-2.5-.7-2 3.5 1.8 1.8v1.5L3.6 14l2 3.5 2.5-.7 1.3.7.6 2.5h4l.6-2.5 1.3-.7 2.5.7 2-3.5-1.8-1.7v-1.5L20.4 9l-2-3.5-2.5.7-1.3-.7L14 3z"/><circle cx="12" cy="11.5" r="3"/></svg></button><div id="panel" class="panel" hidden><fieldset class="setting-group"><legend>MODE</legend><div class="setting-options"><button id="mode-toggle" type="button" aria-pressed="true" aria-label="다크 모드" data-en-label="Dark mode"><span class="sun-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></span><span class="moon-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.6A8.8 8.8 0 0 1 8.4 4 8.8 8.8 0 1 0 20 15.6Z"/></svg></span></button></div></fieldset><fieldset class="setting-group"><legend aria-label="언어" data-en-label="Language"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></legend><div class="setting-options"><button id="language-toggle" type="button" lang="ko" aria-label="영어로 전환">KOR</button></div></fieldset></div></div></nav></header>
 <main>
 <h1 data-en="Photo guides">사진 가이드</h1>
 <p data-en="Find step-by-step help for photo files, image quality, and Live Photos.">사진 파일 변환, 화질 확인, 라이브 포토 보관 방법을 찾아보세요.</p>
-<ul>
-<li><a href="heic-to-jpg.html" data-en="How to convert iPhone HEIC photos to JPG">아이폰 HEIC 사진을 JPG로 변환하는 방법</a></li>
-<li><a href="photo-damage-check.html" data-en="Photo won’t open? Check for file damage">사진이 안 열릴 때 파일 손상 확인하기</a></li>
-<li><a href="png-webp-to-jpg.html" data-en="How to convert PNG or WebP to JPG">PNG·WebP를 JPG로 변환하는 방법</a></li>
-<li><a href="live-photo-to-mp4.html" data-en="Save a Live Photo as an MP4 video">라이브 포토를 MP4 영상으로 저장하기</a></li>
-<li><a href="photo-print-resolution.html" data-en="Calculate photo print size and resolution">사진 인화 크기와 해상도 계산하기</a></li>
-<li><a href="find-duplicate-photos.html" data-en="Find duplicate and similar photos on Windows (in Korean)">윈도우에서 중복·유사 사진 찾기</a></li>
-</ul>
+<div class="filters"><button type="button" data-filter="all" aria-pressed="true" data-en="All">전체</button><button type="button" data-filter="format" aria-pressed="false" data-en="Conversion">형식 변환</button><button type="button" data-filter="check" aria-pressed="false" data-en="Photo check">사진 진단</button><button type="button" data-filter="live" aria-pressed="false" data-en="Live Photo">라이브 포토</button><button type="button" data-filter="organize" aria-pressed="false" data-en="Organization">사진 정리</button></div>
+<div class="board"><div class="guide-row head" aria-hidden="true"><span data-en="Category">분류</span><span data-en="Title">제목</span></div><ul>
+<li data-category="format"><a class="guide-row" href="heic-to-jpg.html"><span class="category" data-en="Conversion">형식 변환</span><strong data-en="How to convert iPhone HEIC photos to JPG">아이폰 HEIC 사진을 JPG로 변환하는 방법</strong><span class="arrow" aria-hidden="true">→</span></a></li>
+<li data-category="check"><a class="guide-row" href="photo-damage-check.html"><span class="category" data-en="Photo check">사진 진단</span><strong data-en="Photo won’t open? Check for file damage">사진이 안 열릴 때 파일 손상 확인하기</strong><span class="arrow" aria-hidden="true">→</span></a></li>
+<li data-category="format"><a class="guide-row" href="png-webp-to-jpg.html"><span class="category" data-en="Conversion">형식 변환</span><strong data-en="How to convert PNG or WebP to JPG">PNG·WebP를 JPG로 변환하는 방법</strong><span class="arrow" aria-hidden="true">→</span></a></li>
+<li data-category="live"><a class="guide-row" href="live-photo-to-mp4.html"><span class="category" data-en="Live Photo">라이브 포토</span><strong data-en="Save a Live Photo as an MP4 video">라이브 포토를 MP4 영상으로 저장하기</strong><span class="arrow" aria-hidden="true">→</span></a></li>
+<li data-category="check"><a class="guide-row" href="photo-print-resolution.html"><span class="category" data-en="Photo check">사진 진단</span><strong data-en="Calculate photo print size and resolution">사진 인화 크기와 해상도 계산하기</strong><span class="arrow" aria-hidden="true">→</span></a></li>
+<li data-category="organize"><a class="guide-row" href="find-duplicate-photos.html"><span class="category" data-en="Organization">사진 정리</span><strong data-en="Find duplicate and similar photos on Windows (in Korean)">윈도우에서 중복·유사 사진 찾기</strong><span class="arrow" aria-hidden="true">→</span></a></li>
+</ul></div>
 </main>
 <script src="i18n.js"></script>
+<script src="view-settings.js?v=2"></script>
+<script src="photo-guide-filters.js"></script>
 </body></html>

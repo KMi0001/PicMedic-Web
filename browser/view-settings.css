@@ -1,40 +1,4 @@
-.view-settings { color: var(--text); }
-.view-settings__trigger { display: none; }
-.view-settings__panel {
-  display: grid;
-  gap: 9px;
-  background: var(--bg);
-  border: 1px solid var(--hairline);
-  border-radius: 12px;
-  padding: 12px;
-  box-shadow: 0 8px 24px #0003;
-}
-.view-settings fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
-.view-settings legend { color: var(--muted); font-size: 12px; padding: 0 0 4px; }
-.view-settings button {
-  font: inherit;
-  font-size: 13px;
-  min-height: 38px;
-  padding: 4px 8px;
-  color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--hairline);
-  border-radius: 7px;
-  cursor: pointer;
-}
-.view-settings button + button { margin-inline-start: 4px; }
-.view-settings button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 700; }
-.view-settings button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.view-settings .view-settings__trigger { min-height: 44px; }
-@media (min-width: 1360px) {
-  .view-settings { position: fixed; right: 16px; top: 40%; z-index: 35; }
-}
-@media (max-width: 1359px) {
-  .view-settings { position: absolute; z-index: 35; top: 10px; right: 24px; }
-  .view-settings__trigger { display: inline-block; }
-  .view-settings__panel { display: none; position: absolute; top: calc(100% + 8px); right: 0; width: max-content; max-width: calc(100vw - 48px); }
-  .view-settings__trigger[aria-expanded="true"] + .view-settings__panel { display: grid; }
-}
-@media (min-width: 901px) and (max-width: 1359px) {
-  nav.top .row { padding-right: 104px; }
-}
+.settings{color:var(--text);z-index:35}.settings button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--hairline,var(--line));border-radius:7px;cursor:pointer}.settings button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.settings #toggle{display:grid;place-items:center;width:44px;height:44px;padding:0;margin-left:auto}.settings #toggle svg,.settings .setting-options svg{display:block;width:18px;height:18px}.settings .panel{position:absolute;right:0;top:calc(100% + 7px);display:flex;flex-direction:column;gap:6px;padding:5px;background:var(--bg);border:1px solid var(--hairline,var(--line));border-radius:10px;box-shadow:0 12px 28px #0003}.settings .panel[hidden]{display:none}.setting-group{border:0;margin:0;padding:0;min-width:0}.setting-group+.setting-group{border-top:1px solid var(--hairline,var(--line));padding-top:6px}.setting-group legend{float:left;width:100%;padding:0;margin:0 0 5px;text-align:center;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em}.setting-group legend svg{display:block;width:16px;height:16px;margin:auto}.setting-options{clear:both}.settings .setting-options button{display:grid;place-items:center;width:44px;min-height:38px;padding:0;font-size:11px;font-weight:700;border-color:var(--accent)}.settings .sun-icon,html[data-theme=light] .settings .moon-icon{display:none}html[data-theme=light] .settings .sun-icon{display:block}
+@media(min-width:1360px){.settings{position:fixed;right:20px;top:25px}}
+@media(max-width:1359px){nav.top .settings{position:absolute;top:10px;right:24px}}
+@media(min-width:901px) and (max-width:1359px){nav.top .row{padding-right:104px}}

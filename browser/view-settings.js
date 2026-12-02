@@ -1,37 +1,48 @@
 (() => {
-  const settings = document.getElementById('view-settings');
-  const trigger = settings.querySelector('.view-settings__trigger');
-  const languageButtons = settings.querySelectorAll('[data-language]');
-  const themeButtons = settings.querySelectorAll('[data-theme-option]');
-  const compact = matchMedia('(max-width: 1359px)');
-  const expanded = () => trigger.getAttribute('aria-expanded') === 'true';
-  function close(restoreFocus = false) {
-    trigger.setAttribute('aria-expanded', 'false');
-    if (restoreFocus) trigger.focus();
-  }
-  function sync() {
-    const language = window.PicMedicI18n.getLanguage();
-    const theme = document.documentElement.dataset.theme || 'dark';
-    for (const button of languageButtons) button.setAttribute('aria-pressed', String(button.dataset.language === language));
-    for (const button of themeButtons) button.setAttribute('aria-pressed', String(button.dataset.themeOption === theme));
-  }
-  trigger.addEventListener('click', () => trigger.setAttribute('aria-expanded', String(!expanded())));
-  for (const button of languageButtons) button.addEventListener('click', () => {
-    window.PicMedicI18n.applyLanguage(button.dataset.language);
-    sync();
-  });
-  for (const button of themeButtons) button.addEventListener('click', () => {
-    const theme = button.dataset.themeOption;
-    document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem('picmedic-theme', theme); } catch (_) {}
-    sync();
-  });
-  document.addEventListener('click', event => {
-    if (expanded() && !settings.contains(event.target)) close();
-  });
-  document.addEventListener('keydown', event => {
-    if (compact.matches && expanded() && event.key === 'Escape') close(settings.contains(document.activeElement));
-  });
-  compact.addEventListener('change', () => close(compact.matches && settings.contains(document.activeElement)));
+ const settings = document.getElementById('settings');
+ const trigger = settings.querySelector('#toggle');
+ const panel = settings.querySelector('#panel');
+ const mode = settings.querySelector('#mode-toggle');
+ const language = settings.querySelector('#language-toggle');
+ const desktop = matchMedia('(min-width: 1360px)');
+ function setOpen(open) {
+  panel.hidden = !open;
+  trigger.setAttribute('aria-expanded', String(open));
+ }
+ function sync() {
+  const english = window.PicMedicI18n.getLanguage() === 'en';
+  mode.setAttribute('aria-pressed', String(document.documentElement.dataset.theme !== 'light'));
+  mode.setAttribute('aria-label', english ? 'Dark mode' : '다크 모드');
+  trigger.setAttribute('aria-label', english ? 'Settings' : '설정');
+  panel.querySelector('[data-en-label="Language"]').setAttribute('aria-label', english ? 'Language' : '언어');
+  language.textContent = english ? 'ENG' : 'KOR';
+  language.lang = english ? 'en' : 'ko';
+  language.setAttribute('aria-label', english ? 'Switch to Korean' : '영어로 전환');
+ }
+ trigger.addEventListener('click', () => setOpen(panel.hidden));
+ mode.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('picmedic-theme', next); } catch (_) {}
   sync();
+ });
+ language.addEventListener('click', () => {
+  window.PicMedicI18n.applyLanguage(window.PicMedicI18n.getLanguage() === 'en' ? 'ko' : 'en');
+  sync();
+ });
+ document.addEventListener('click', event => {
+  if (!desktop.matches && !panel.hidden && !settings.contains(event.target)) setOpen(false);
+ });
+ document.addEventListener('keydown', event => {
+  if (!panel.hidden && event.key === 'Escape') {
+   if (settings.contains(document.activeElement)) trigger.focus();
+   setOpen(false);
+  }
+ });
+ desktop.addEventListener('change', () => {
+  if (!desktop.matches && panel.contains(document.activeElement)) trigger.focus();
+  setOpen(desktop.matches);
+ });
+ setOpen(desktop.matches);
+ sync();
 })();
