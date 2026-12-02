@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>PicMedic 사진 가이드 · 프로토타입</title>
+<style>
+:root{color-scheme:dark;--bg:#1e1a15;--panel:#272119;--text:#ede6d6;--muted:#b8ab94;--gold:#e3bd52;--line:#514635}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif}header{border-bottom:1px solid var(--line)}nav,main{max-width:960px;margin:auto;padding:16px 24px}nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav strong{margin-right:auto;color:var(--gold)}main{padding-top:36px;padding-bottom:64px}h1{font-size:clamp(30px,5vw,49px);line-height:1.18;margin:.4em 0}p{color:var(--muted)}a{color:var(--gold)}button,input,textarea,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}button{cursor:pointer}button[aria-pressed=true],.primary{background:var(--gold);color:var(--bg);border-color:var(--gold)}.primary{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.card,fieldset{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px;margin:16px 0}.card h2{margin:0}.card p{margin:.4em 0 0}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}label{display:block;margin:0 0 12px}label input,label textarea,label select{display:block;width:100%;margin-top:5px}textarea{resize:vertical}fieldset{min-width:0}legend{padding:0 6px;font-weight:700}.body{white-space:pre-wrap;max-width:68ch}.format-tools{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0}.format-tools button{padding:3px 7px;font-size:.85rem}.body p{color:inherit;margin:0 0 1em}.body h2{margin:1em 0 .4em}.body small{color:var(--muted)}.body mark{color:var(--gold);background:#3a3222}.body .warning{color:#ffb291;font-weight:600}.body ul{white-space:normal}.guide-photo{margin:20px 0;white-space:normal}.guide-photo img{display:block;max-width:100%;max-height:680px;border-radius:10px}.guide-photo figcaption{margin-top:6px;color:var(--muted)}.photo-item img{max-width:160px;max-height:110px;object-fit:contain}.photo-item legend{overflow-wrap:anywhere}.photo-item .actions{margin-top:8px}.muted{color:var(--muted)}[hidden]{display:none!important}@media(max-width:670px){.columns{grid-template-columns:1fr;gap:0}}
+</style></head>
+<body><header><nav aria-label="프로토타입 화면"><strong>PicMedic</strong><button id="guides" type="button">사진 가이드</button><button id="editor" type="button">관리 화면 시안</button><button id="language" type="button" lang="en">English</button></nav></header>
+<main>
+<section id="listing"><h1 id="heading"></h1><p id="intro"></p><div id="cards"></div></section>
+<section id="detail" hidden><button id="back" type="button"></button><p id="category"></p><article><h1 id="title"></h1><p id="summary"></p><div class="body" id="body"></div><p><a class="primary" id="cta"></a></p></article></section>
+<section id="management" hidden><h1>가이드 편집</h1><p>초안 파일을 내려받아 보관하거나, 다시 열어 이어서 편집할 수 있어요. 이 시안에서는 미리보기까지 가능합니다.</p>
+<form id="form">
+<div class="columns"><label>연결할 도구 <select name="tool"><option value="convert">이미지 변환</option><option value="diagnose">사진 진단</option></select></label></div>
+<p>본문에서 글자를 선택한 뒤 서식 버튼을 누르세요. 입력칸에 서식 표시가 나타나고, 실제 모양은 미리보기에서 확인할 수 있어요.</p><div class="columns" id="translations"></div>
+<fieldset><legend>본문 사진</legend><label>사진 파일 선택 <input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple></label><p>본문에 커서를 둔 다음 사진의 삽입 버튼을 누르세요. 같은 사진을 두 언어에 쓸 수 있고, 사진 설명은 언어별로 입력할 수 있어요. 사진당 8 MB, 한 글에 총 24 MB까지 첨부할 수 있어요.</p><div id="photoItems"></div><p id="photoStatus" role="status"></p></fieldset>
+<div class="actions"><button type="button" id="newDraft">새 글</button><button type="button" id="previewKo">한국어 미리보기</button><button type="button" id="previewEn">English preview</button><button class="primary" type="button" id="download">초안 JSON 내보내기</button><button type="button" id="import">초안 파일 열기</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+<p id="status" role="status"></p>
+</form></section></main>
+<script>
+const byId = id => document.getElementById(id);
+const form = byId('form');
+const sample = {
+ id:'heic-on-windows',tool:'convert',
+ ko:{slug:'heic-on-windows',title:'아이폰 HEIC 사진이 윈도우에서 안 열릴 때',summary:'사진을 JPG 사본으로 변환하고 원본 HEIC는 따로 보관하세요.',body:'1. 사진 파일 이름 끝에 .heic가 붙어 있는지 확인하세요.\n\n2. 픽메딕 이미지 변환에서 HEIC 파일을 선택하고 출력 형식을 JPG로 지정하세요.\n\n3. 내려받은 JPG를 윈도우에서 열어 확인하세요.'},
+ en:{slug:'open-iphone-heic-on-windows',title:'How to open an iPhone HEIC photo on Windows',summary:'Make a JPG copy and keep your original HEIC file.',body:'1. Check whether the filename ends in .heic.\n\n2. Choose your HEIC file in the PicMedic image converter and select JPG as the output format.\n\n3. Download the JPG and open it on Windows.'}
+};
+const copy = {
+ ko:{heading:'사진 가이드',intro:'사진 파일이 안 열리거나 흐리게 보일 때, 원인을 확인하고 해결하는 방법을 찾아보세요.',back:'가이드 목록',category:{convert:'파일 형식',diagnose:'사진 화질'},action:{convert:'이미지 변환 열기',diagnose:'사진 진단 열기'},missing:'이 언어의 제목과 본문을 입력해 주세요.'},
+ en:{heading:'Photo guides',intro:'Find practical fixes for photos that are hard to open or look blurry.',back:'All guides',category:{convert:'File formats',diagnose:'Photo quality'},action:{convert:'Open image converter',diagnose:'Open photo diagnosis'},missing:'Add a title and body in this language.'}
+};
+function makeToolbar(field,lang){
+ const bar = document.createElement('div');
+ bar.className = 'format-tools';
+ bar.setAttribute('role','group');
+ bar.setAttribute('aria-label',lang === 'ko' ? '한국어 본문 서식' : 'English article formatting');
+ const actions = [
+  ['소제목','## ','',true],['작은 설명','~ ','',true],['굵게','**','**'],['목록','- ','',true],
+  ['강조','==','=='],['주의','!!','!!'],['링크','[','](https://example.com)']
+ ];
+ for(const [name,prefix,suffix,line] of actions){
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = name;
+  button.onclick = () => {
+   let start = field.selectionStart;
+   let end = field.selectionEnd;
+   if(line){
+    start = field.value.lastIndexOf('\n',start-1)+1;
+    const next = field.value.indexOf('\n',end);
+    end = next < 0 ? field.value.length : next;
+   }
+   const selected = field.value.slice(start,end);
+   const placeholder = lang === 'ko' ? '텍스트' : 'Text';
+   const content = selected || placeholder;
+   const formatted = line ? content.split('\n').map(text => text.startsWith(prefix) ? text : prefix+text).join('\n') : prefix+content+suffix;
+   field.setRangeText(formatted,start,end,'end');
+   field.focus();
+   if(name === '링크'){
+    const urlStart = start+prefix.length+content.length+2;
+    field.setSelectionRange(urlStart,urlStart+'https://example.com'.length);
+   }else if(!selected){
+    field.setSelectionRange(start+prefix.length,start+prefix.length+placeholder.length);
+   }
+  };
+  bar.append(button);
+ }
+ return bar;
+}
+const fields = [['title','제목','text'],['summary','목록·검색 요약','text'],['body','본문','textarea']];
+for(const lang of ['ko','en']){
+ const group = document.createElement('fieldset');
+ const legend = document.createElement('legend');
+ legend.textContent = lang === 'ko' ? '한국어' : 'English';
+ group.append(legend);
+ for(const [key,label,tag] of fields){
+  const wrapper = document.createElement('label');
+  wrapper.textContent = label;
+  const input = document.createElement(tag === 'textarea' ? 'textarea' : 'input');
+  input.name = lang+'-'+key;
+  if(key === 'body') input.rows = 9;
+  wrapper.append(input);
+  if(key === 'body') group.append(makeToolbar(input,lang));
+  group.append(wrapper);
+ }
+ byId('translations').append(group);
+}
+let draftIdentity;
+let photos = [];
+let draftVersion = 0;
+const megabyte = 1024 * 1024;
+const photoLimit = 8 * megabyte;
+const totalLimit = 24 * megabyte;
+const draftLimit = 36 * megabyte;
+const photoTypes = ['image/jpeg','image/png','image/webp','image/gif','image/avif'];
+const photoMarker = /\[\[photo:([a-f0-9-]{36})\]\]/g;
+function bodyField(lang){
+ return form.elements[lang+'-body'];
+}
+function putPhotoInBody(photo,lang){
+ const field = bodyField(lang);
+ const marker = '[[photo:'+photo.id+']]';
+ field.setRangeText('\n'+marker+'\n',field.selectionStart,field.selectionEnd,'end');
+ field.focus();
+}
+function renderPhotoItems(){
+ const items = byId('photoItems');
+ items.replaceChildren();
+ for(const photo of photos){
+  const item = document.createElement('fieldset');
+  item.className = 'photo-item';
+  const title = document.createElement('legend');
+  title.textContent = photo.name;
+  const thumb = document.createElement('img');
+  thumb.src = photo.src;
+  thumb.alt = '';
+  item.append(title,thumb);
+  const descriptions = document.createElement('div');
+  descriptions.className = 'columns';
+  const actions = document.createElement('div');
+  actions.className = 'actions';
+  for(const [lang,name] of [['ko','한국어'],['en','English']]){
+   const label = document.createElement('label');
+   label.textContent = name+' 사진 설명';
+   const input = document.createElement('input');
+   input.value = photo[lang];
+   input.oninput = () => {photo[lang] = input.value;};
+   label.append(input);
+   descriptions.append(label);
+   const insert = document.createElement('button');
+   insert.type = 'button';
+   insert.textContent = name+' 본문에 삽입';
+   insert.onclick = () => putPhotoInBody(photo,lang);
+   actions.append(insert);
+  }
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.textContent = '사진 제거';
+  remove.onclick = () => {
+   for(const lang of ['ko','en']){
+    const field = bodyField(lang);
+    field.value = field.value.replaceAll('[[photo:'+photo.id+']]','');
+   }
+   photos = photos.filter(item => item.id !== photo.id);
+   renderPhotoItems();
+   byId('photoStatus').textContent = photo.name+' 사진을 제거했어요.';
+   byId('photos').focus();
+  };
+  actions.append(remove);
+  item.append(descriptions,actions);
+  items.append(item);
+ }
+}
+function renderInline(parent,text){
+ const tokens = /(\*\*([^\n]+?)\*\*|==([^\n]+?)==|!!([^\n]+?)!!|\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\))/g;
+ let cursor = 0;
+ for(const match of text.matchAll(tokens)){
+  parent.append(document.createTextNode(text.slice(cursor,match.index)));
+  const [token,bold,highlight,warning,label,url] = [match[0],match[2],match[3],match[4],match[5],match[6]];
+  const item = document.createElement(bold ? 'strong' : highlight ? 'mark' : warning ? 'span' : 'a');
+  item.textContent = bold || highlight || warning || label;
+  if(warning) item.className = 'warning';
+  if(url) item.href = url;
+  parent.append(item);
+  cursor = match.index+token.length;
+ }
+ parent.append(document.createTextNode(text.slice(cursor)));
+}
+function renderText(container,text){
+ let list;
+ let paragraph;
+ for(const line of text.split('\n')){
+  if(line.startsWith('- ')){
+   paragraph = null;
+   if(!list){
+    list = document.createElement('ul');
+    container.append(list);
+   }
+   const entry = document.createElement('li');
+   renderInline(entry,line.slice(2));
+   list.append(entry);
+   continue;
+  }
+  list = null;
+  if(!line.trim()){
+   paragraph = null;
+   continue;
+  }
+  if(line.startsWith('## ') || line.startsWith('~ ')){
+   paragraph = null;
+   const heading = line.startsWith('## ');
+   const item = document.createElement(heading ? 'h2' : 'small');
+   renderInline(item,line.slice(heading ? 3 : 2));
+   container.append(item);
+   continue;
+  }
+  if(!paragraph){
+   paragraph = document.createElement('p');
+   container.append(paragraph);
+  }else{
+   paragraph.append(document.createTextNode('\n'));
+  }
+  renderInline(paragraph,line);
+ }
+}
+function renderBody(body,attachments,lang){
+ const container = byId('body');
+ const parts = body.split(photoMarker);
+ container.replaceChildren();
+ for(let i=0;i<parts.length;i+=2){
+  renderText(container,parts[i]);
+  const photo = attachments.find(item => item.id === parts[i+1]);
+  if(!photo) continue;
+  const figure = document.createElement('figure');
+  figure.className = 'guide-photo';
+  const image = document.createElement('img');
+  image.src = photo.src;
+  image.alt = photo[lang].trim() || photo.name;
+  figure.append(image);
+  if(photo[lang].trim()){
+   const caption = document.createElement('figcaption');
+   caption.textContent = photo[lang];
+   figure.append(caption);
+  }
+  container.append(figure);
+ }
+}
+function toDataUrl(file){
+ return new Promise((resolve,reject) => {
+  const reader = new FileReader();
+  reader.onload = () => resolve(reader.result);
+  reader.onerror = reject;
+  reader.readAsDataURL(file);
+ });
+}
+function photoSize(src){
+ const data = src.slice(src.indexOf(',')+1);
+ const padding = data.endsWith('==') ? 2 : data.endsWith('=') ? 1 : 0;
+ return data.length * 3 / 4 - padding;
+}
+function validPhotos(attachments){
+ if(!Array.isArray(attachments)) return false;
+ const ids = new Set();
+ let total = 0;
+ for(const photo of attachments){
+  if(!photo || typeof photo.id !== 'string' || !/^[a-f0-9-]{36}$/.test(photo.id) || ids.has(photo.id) ||
+     !['name','src','ko','en'].every(key => typeof photo[key] === 'string')) return false;
+  const comma = photo.src.indexOf(',');
+  if(comma < 0 || !photoTypes.some(type => photo.src.slice(0,comma) === 'data:'+type+';base64')) return false;
+  const data = photo.src.slice(comma+1);
+  const size = photoSize(photo.src);
+  if(!data || data.length % 4 || /[^A-Za-z0-9+/=]/.test(data) || size > photoLimit) return false;
+  ids.add(photo.id);
+  total += size;
+ }
+ return total <= totalLimit;
+}
+byId('photos').onchange = async event => {
+ const input = event.target;
+ const files = [...input.files];
+ const version = draftVersion;
+ input.value = '';
+ input.disabled = true;
+ const errors = [];
+ let added = 0;
+ try{
+  for(const file of files){
+   const used = photos.reduce((sum,photo) => sum+photoSize(photo.src),0);
+   if(!photoTypes.includes(file.type) || !file.size || file.size > photoLimit || used+file.size > totalLimit){
+    errors.push(file.name);
+    continue;
+   }
+   try{
+    const src = await toDataUrl(file);
+    const probe = new Image();
+    probe.src = src;
+    await probe.decode();
+    if(version !== draftVersion) return;
+    photos.push({id:crypto.randomUUID(),name:file.name,src,ko:'',en:''});
+    added++;
+   }catch{
+    errors.push(file.name);
+   }
+  }
+  if(version !== draftVersion) return;
+  renderPhotoItems();
+  byId('photoStatus').textContent = [
+   added ? '사진 '+added+'장을 첨부했어요. 원하는 본문에 삽입하세요.' : '',
+   errors.length ? '형식, 크기 또는 파일을 확인해 주세요. '+errors.join(', ') : ''
+  ].filter(Boolean).join(' ');
+ }finally{
+  input.disabled = false;
+ }
+};
+function fill(draft){
+ draftVersion++;
+ photos = draft.photos ?? [];
+ renderPhotoItems();
+ byId('photoStatus').textContent = '';
+ draftIdentity = {id:draft.id, ko:draft.ko.slug || draft.id, en:draft.en.slug || draft.id};
+ form.elements.tool.value = draft.tool;
+ for(const lang of ['ko','en']) for(const [key] of fields) form.elements[lang+'-'+key].value = draft[lang][key];
+}
+function readDraft(){
+ const draft = {id:draftIdentity.id, tool:form.elements.tool.value, photos};
+ for(const lang of ['ko','en']){
+  draft[lang] = {slug:draftIdentity[lang]};
+  for(const [key] of fields) draft[lang][key] = form.elements[lang+'-'+key].value.trim();
+ }
+ return draft;
+}
+let language = 'ko';
+let view = 'listing';
+let isPreview = false;
+function render(){
+ const admin = view === 'management';
+ const labels = copy[language];
+ document.documentElement.lang = admin ? 'ko' : language;
+ for(const id of ['listing','detail','management']) byId(id).hidden = id !== view;
+ byId('guides').textContent = labels.heading;
+ byId('guides').setAttribute('aria-pressed',String(!admin));
+ byId('editor').setAttribute('aria-pressed',String(admin));
+ byId('language').hidden = admin;
+ byId('language').textContent = language === 'ko' ? 'English' : '한국어';
+ byId('language').lang = language === 'ko' ? 'en' : 'ko';
+ byId('heading').textContent = labels.heading;
+ byId('intro').textContent = labels.intro;
+ const heading = document.createElement('h2');
+ const link = document.createElement('button');
+ link.textContent = sample[language].title;
+ link.onclick = () => navigate('detail');
+ heading.append(link);
+ const summary = document.createElement('p');
+ summary.textContent = sample[language].summary;
+ const card = document.createElement('article');
+ card.className = 'card';
+ card.append(heading,summary);
+ byId('cards').replaceChildren(card);
+ if(view !== 'detail') return;
+ const draft = isPreview ? readDraft() : sample;
+ const article = draft[language];
+ byId('back').textContent = isPreview ? (language === 'ko' ? '편집으로 돌아가기' : 'Back to editor') : labels.back;
+ byId('category').textContent = labels.category[draft.tool];
+ byId('title').textContent = article.title || labels.missing;
+ byId('summary').textContent = article.summary;
+ renderBody(article.body,draft.photos ?? [],language);
+ byId('cta').textContent = labels.action[draft.tool];
+ byId('cta').href = 'https://picmedic.try-cat.com/'+draft.tool+'.html';
+}
+function navigate(next,preview = false){
+ view = next;
+ isPreview = preview;
+ render();
+}
+byId('guides').onclick = () => navigate('listing');
+byId('editor').onclick = () => navigate('management');
+byId('back').onclick = () => navigate(isPreview ? 'management' : 'listing');
+byId('language').onclick = () => {language = language === 'ko' ? 'en' : 'ko'; render();};
+function preview(lang){
+ const article = readDraft()[lang];
+ if(!article.title || !article.body){byId('status').textContent = copy[lang].missing; return;}
+ byId('status').textContent = '';
+ language = lang;
+ navigate('detail',true);
+}
+byId('previewKo').onclick = () => preview('ko');
+byId('previewEn').onclick = () => preview('en');
+form.onsubmit = event => event.preventDefault();
+byId('download').onclick = () => {
+ const draft = readDraft();
+ const blob = new Blob([JSON.stringify(draft,null,2)],{type:'application/json'});
+ if(blob.size > draftLimit){byId('status').textContent = '초안이 36 MB를 넘어요. 사진을 줄여 주세요.'; return;}
+ const url = URL.createObjectURL(blob);
+ const link = document.createElement('a');
+ link.href = url;
+ link.download = draft.id+'.json';
+ link.click();
+ setTimeout(() => URL.revokeObjectURL(url),1000);
+ byId('status').textContent = '초안 다운로드를 시작했어요.';
+};
+byId('import').onclick = () => byId('file').click();
+byId('file').onchange = async event => {
+ const file = event.target.files[0];
+ if(!file) return;
+ try{
+  if(file.size > draftLimit) throw new Error();
+  const draft = JSON.parse(await file.text());
+  if(!validPhotos(draft.photos ?? []) || typeof draft.id !== 'string' || !['convert','diagnose'].includes(draft.tool) ||
+     !['ko','en'].every(lang => fields.every(([key]) => typeof draft[lang]?.[key] === 'string'))) throw new Error();
+  fill(draft);
+  byId('status').textContent = '초안을 불러왔어요.';
+ }catch{
+  byId('status').textContent = '이 편집기에서 내보낸 JSON 파일을 선택해 주세요.';
+ }finally{
+  event.target.value = '';
+ }
+};
+byId('newDraft').onclick = () => {
+ const id = 'guide-'+crypto.randomUUID();
+ fill({id,tool:'convert',ko:{title:'',summary:'',body:''},en:{title:'',summary:'',body:''}});
+ byId('status').textContent = '새 글을 열었어요.';
+ form.elements['ko-title'].focus();
+};
+fill(sample);
+render();
+</script></body></html>

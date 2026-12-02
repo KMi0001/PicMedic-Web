@@ -277,6 +277,7 @@ a.tool:hover, a.tool:focus-visible{border-color:var(--accent);}
 </script>
 
 <link rel="stylesheet" href="responsive.css?v=20261027-header" />
+<link rel="stylesheet" href="view-settings.css">
 </head>
 <body>
 <nav class="top">
@@ -289,12 +290,13 @@ a.tool:hover, a.tool:focus-visible{border-color:var(--accent);}
       <a href="live-photo.html" data-en="Live Photo Check">라이브포토 진단</a>
       <a href="convert.html" data-en="Convert Photos">확장자 변환</a>
       <a class="navlink" href="desktop.html" data-en="Desktop app">데스크톱 앱</a>
-      <span class="theme-toggle-group">
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크 모드 전환" aria-pressed="true">
-          <span class="track"><span class="knob"></span></span>
-        </button>
-        <span class="mode-label" data-en="Mode" aria-hidden="true">모드</span>
-      </span>
+    </div>
+    <div class="view-settings" id="view-settings">
+      <button type="button" class="view-settings__trigger" aria-expanded="false" aria-controls="view-settings-panel"><span aria-hidden="true">⚙</span> <span data-en="Settings">설정</span></button>
+      <div class="view-settings__panel" id="view-settings-panel">
+        <fieldset><legend data-en="Language">언어</legend><button type="button" lang="ko" data-language="ko" aria-pressed="true">한국어</button><button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="false">EN</button></fieldset>
+        <fieldset><legend data-en="Appearance">화면 모드</legend><button type="button" data-theme-option="light" aria-pressed="false"><span data-en="Light">밝게</span></button><button type="button" data-theme-option="dark" aria-pressed="true"><span data-en="Dark">어둡게</span></button></fieldset>
+      </div>
     </div>
   </div>
 </nav>
@@ -446,39 +448,21 @@ a.tool:hover, a.tool:focus-visible{border-color:var(--accent);}
 
 <a href="guide.html" class="guide-fab" data-en="How to use">사용방법</a>
 
-<section class="search-guides" aria-label="사진 해결 가이드"><h2>사진 문제 해결 가이드</h2><ul><li><a href="photo-damage-check.html" data-en="Photo will not open? Check possible damage">사진 안 열림·손상 확인 방법</a></li><li><a href="png-webp-to-jpg.html">PNG JPG 변환 · WebP JPG 변환</a></li><li><a href="heic-to-jpg.html">HEIC를 JPG로 변환하는 방법</a></li><li><a href="live-photo-to-mp4.html">라이브 포토를 PC에서 MP4 동영상으로 저장하기</a></li><li><a href="photo-print-resolution.html" data-en="Print size and pixel calculator — 4×6 and A4">사진 인화 크기·픽셀 계산기 — 4×6·A4</a></li><li><a href="find-duplicate-photos.html" data-en="Find duplicate and similar photos on Windows (Korean)">윈도우에서 중복·유사 사진 찾기</a></li></ul></section><footer class="site-footer">
+
+<footer class="site-footer">
   <div class="shell footmeta">
     <span>PicMedic</span>
     <span class="footlinks" data-en='<a href="privacy-policy.html"><strong>Privacy Policy</strong></a> &middot; <a href="mailto:TODO@example.com">Contact</a>'><a href="privacy-policy.html"><strong>개인정보 처리방침</strong></a> · <a href="mailto:TODO@example.com">문의하기</a></span>
     <span>© 2026 PicMedic</span>
-    <button id="lang-toggle" class="lang-toggle" type="button" aria-label="View in English">English</button>
+    <a class="photo-guides-link" href="photo-guides.html" data-en="Photo guides">사진 가이드</a>
   </div>
   <!-- 사업자정보/문의 이메일 값은 site-content.js에서 채운다(admin.html에서 편집). -->
   <div class="shell bizinfo" data-en="Company: TRYCAT Inc. &middot; Business Registration No.: 425-81-01546">상호 주식회사 트라이캣 · 사업자등록번호 425-81-01546</div>
 </footer>
 
 <script src="site-content.js"></script>
-<script>
-(function(){
-  var toggle = document.getElementById('theme-toggle');
-  function isDark(){
-    var explicit = document.documentElement.getAttribute('data-theme');
-    if (explicit) return explicit === 'dark';
-    return true; // 다크가 기본값(2026-09-11) — 시스템 설정과 무관하게 고정
-  }
-  function sync(){
-    toggle.setAttribute('aria-pressed', isDark() ? 'true' : 'false');
-  }
-  toggle.addEventListener('click', function(){
-    var next = isDark() ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try{ localStorage.setItem('picmedic-theme', next); }catch(e){}
-    sync();
-  });
-  sync();
-})();
-</script>
 
 <script src="i18n.js"></script>
+<script src="view-settings.js"></script>
 </body>
 </html>
