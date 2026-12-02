@@ -12,6 +12,19 @@ if (!destination || destination.startsWith(source + sep) || existsSync(destinati
 const header = readFileSync(join(root, 'site-templates', 'header.html'), 'utf8').trim();
 const footer = readFileSync(join(root, 'site-templates', 'footer.html'), 'utf8').trim();
 const pages = readdirSync(source).filter(name => name.endsWith('.html'));
+const guideBoard = readFileSync(join(source, 'photo-guides.html'), 'utf8');
+const guideRows = [...guideBoard.matchAll(/<li data-category="([^"]+)"><a class="guide-row" href="([^"]+)"[^>]*>[\s\S]*?<strong data-en="([^"]+)">([^<]+)<\/strong>[\s\S]*?<\/li>/g)];
+function renderRelatedGuides(category, page) {
+ const guides = guideRows.filter(row => row[1] === category).slice(0, 5);
+ if (guides.length !== 5) throw new Error('Expected five related guides in ' + page);
+ const links = guides.map(([, , href, english, korean]) => {
+  if (!pages.includes(href)) throw new Error('Missing guide ' + href + ' in ' + page);
+  const alternate = pages.includes(href.replace(/\.html$/, '-en.html')) ? ' data-guide-translation' : '';
+  return '<li><a href="' + href + '"' + alternate + ' data-en="' + english + '">' + korean + '</a></li>';
+ });
+ return '<section class="search-guides" aria-labelledby="related-guides"><h2 id="related-guides" data-en="Photo troubleshooting guides">사진 문제 해결 가이드</h2><ul>\n' + links.join('\n') + '\n</ul></section>';
+}
+
 const replaceMarkers = (html, name) => {
  const marker = /<!-- site-header width=(\d+) -->/g;
  const headers = [...html.matchAll(marker)];
@@ -30,7 +43,8 @@ const replaceMarkers = (html, name) => {
  const localize = markup => english
   ? markup.replace(/ data-en="([^"]+)"([^>]*)>[^<]*/g, (_, label, attrs) => attrs + '>' + label)
   : markup;
- return html.replace(marker, () => localize(navigation)).replace('<!-- site-footer -->', () => localize(footer));
+ return html.replace(marker, () => localize(navigation)).replace('<!-- site-footer -->', () => localize(footer))
+  .replace(/<!-- related-guides category=([a-z]+) -->/g, (_, category) => renderRelatedGuides(category, name));
 };
 
 const rendered = pages.map(name => [name, replaceMarkers(readFileSync(join(source, name), 'utf8'), name)]);
