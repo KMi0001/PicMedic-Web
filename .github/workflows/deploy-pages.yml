@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "browser/**"
+      - "site-templates/**"
+      - "scripts/build-site.mjs"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -25,8 +27,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node scripts/build-site.mjs "$RUNNER_TEMP/picmedic-pages"
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: browser
+          path: ${{ runner.temp }}/picmedic-pages
       - id: deployment
         uses: actions/deploy-pages@v4
